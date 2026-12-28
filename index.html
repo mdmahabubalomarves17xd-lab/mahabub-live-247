@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahabub Live 24/7</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071522;
+ color:white;
+ padding:20px;
+}
+.container{max-width:500px;margin:auto}
+h1{color:#55caff;text-align:center}
+.card{
+ background:#10283a;
+ padding:20px;
+ border-radius:16px;
+ margin-top:18px;
+}
+label{display:block;margin:15px 0 8px}
+input,select{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #426078;
+ background:#091b2a;
+ color:white;
+}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#168bd0;
+ color:white;
+ font-size:16px;
+ margin-top:15px;
+}
+video{width:100%;margin-top:15px;border-radius:10px}
+.status{color:#7ee7b0;text-align:center}
+small{color:#9bb4c8}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>MAHABUB LIVE 24/7</h1>
+<p class="status">● Cloud Live Dashboard</p>
+
+<div class="card">
+<h3>Upload Video</h3>
+<input type="file" id="video" accept="video/*">
+<video id="preview" controls hidden></video>
+
+<label>Streaming Platform</label>
+<select id="platform">
+<option>YouTube</option>
+<option>Facebook</option>
+<option>YouTube + Facebook</option>
+</select>
+
+<label>Stream Key</label>
+<input type="password" id="key"
+placeholder="Enter your stream key">
+
+<label>Streaming Mode</label>
+<select id="loop">
+<option value="infinite">Infinite Video Loop</option>
+<option value="once">Play Once</option>
+</select>
+
+<button onclick="alert('Cloud streaming backend will be connected in the next setup step.')">
+START LIVE
+</button>
+
+<p class="status">Cloud server: Not connected</p>
+<small>Your video will need a cloud server to stream 24/7.</small>
+</div>
+</div>
+
+<script>
+const file=document.getElementById('video');
+const preview=document.getElementById('preview');
+
+file.addEventListener('change',()=>{
+ if(file.files[0]){
+  preview.src=URL.createObjectURL(file.files[0]);
+  preview.hidden=false;
+ }
+});
+</script>
+</body>
+</html>
